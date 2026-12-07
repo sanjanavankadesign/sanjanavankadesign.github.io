@@ -221,7 +221,7 @@ h1, h2, h3, h4 { font-family: var(--font-ui); font-weight: 400; margin: 0; lette
 }
 .start {
     display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 4px; border-radius: 6px; border: 0; cursor: pointer;
-    background: var(--pink-chrome); color: #fff; font: 400 10px var(--font-ui); box-shadow: 0 0 0 1px var(--pink-deep), inset 0 1px 0 rgba(255, 255, 255, .5);
+    background: var(--pink-chrome); color: #fff; font: 700 13px var(--font-mono); letter-spacing: .02em; text-transform: lowercase; box-shadow: 0 0 0 1px var(--pink-deep), inset 0 1px 0 rgba(255, 255, 255, .5);
 }
 .start img { height: 30px; width: auto; }
 .start[aria-expanded="true"] { filter: brightness(.92); box-shadow: 0 0 0 1px var(--pink-deep), inset 0 2px 4px rgba(0, 0, 0, .25); }
@@ -551,3 +551,11 @@ html:has(.skv[open]) { overflow: hidden; }
 .sk-page { padding-top: 40px; }
 .sk-back { display: inline-block; margin-bottom: 18px; font: 600 13px var(--font-mono); color: var(--pink-deep, #A51C6C); text-decoration: none; }
 .sk-back:hover { text-decoration: underline; }
+
+/* Taskbar hierarchy: start > open window > current section > other sections */
+.ttab { color: var(--ink-soft); }
+.ttab:hover, .ttab.is-active { color: var(--ink); }
+.ttab.is-active { font-weight: 600; }
+.ttab.is-active::before { box-shadow: 0 0 0 2px rgba(194, 37, 127, .25); }
+.ttab--restore { color: var(--ink); font-weight: 600; margin-right: 10px; position: relative; }
+.ttab--restore::after { content: ""; position: absolute; right: -8px; top: 6px; bottom: 6px; width: 1px; background: var(--edge); }
