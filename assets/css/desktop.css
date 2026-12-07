@@ -520,3 +520,34 @@ body {
 }
 @media (max-width: 1100px) and (min-width: 561px) { .seen { left: 2px; bottom: auto; top: 100%; } .nb { display: inline-block; } .w-about .w-about__hl { margin-bottom: 20px; } }
 @media (max-width: 560px) { .w-about .w-about__hl { font-size: 25px; } .w-about__yt { margin-left: 6px; } .nb { display: inline-block; } .seen { left: 2px; bottom: auto; top: 100%; } .w-about .w-about__hl { margin-bottom: 20px; } }
+
+/* ---------- Sketchbook: rows share one height, each page keeps its own shape ---------- */
+.sk-grid, .sk-row { display: flex; gap: 20px; }
+.sk-grid { flex-direction: column; }
+.sk { flex: var(--ar) 1 0; min-width: 0; color: var(--ink); }
+.sk img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; border-radius: 4px; background: #FCFAF7; box-shadow: 0 0 0 1px #CFC8DD; transition: box-shadow .15s; }
+.sk__cap { display: block; margin-top: 9px; font: 500 12px/1.4 var(--font-mono); color: var(--ink-soft); }
+.sk:hover img { box-shadow: 0 0 0 3px var(--pink); }
+.sk:hover .sk__cap { color: var(--pink); }
+
+.skv { position: fixed; inset: 0; margin: auto; padding: 0; border: 0; width: fit-content; max-width: calc(100vw - 24px); height: fit-content; max-height: calc(100dvh - 24px); overflow: hidden; color: var(--ink); }
+.skv::backdrop { background: rgba(40, 18, 56, .72); }
+.skv__x { flex: none; width: 32px; height: 28px; margin: -4px -4px -4px 0; border: 0; border-radius: 5px; cursor: pointer; background: var(--pink-chrome); color: #fff; font: 700 18px/1 var(--font-read); box-shadow: 0 0 0 1px var(--pink-deep); }
+.skv__stage { background: #FCFAF7; }
+.skv__stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 150px); margin: auto; }
+.skv__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px; min-width: min(340px, calc(100vw - 24px)); }
+.skv__n { font: 500 12px var(--font-mono); color: var(--mute); }
+html:has(.skv[open]) { overflow: hidden; }
+
+@media (max-width: 900px) {
+    .sk-grid { display: block; columns: 2; column-gap: 14px; }
+    .sk-row { display: contents; }
+    .sk { display: block; break-inside: avoid; margin-bottom: 18px; }
+    .sk-row:first-child .sk:first-child, .sk-row:last-child .sk:last-child { column-span: all; }
+    .sk-row:last-child .sk:last-child { margin-top: 18px; }
+}
+
+/* Sketchbook page */
+.sk-page { padding-top: 40px; }
+.sk-back { display: inline-block; margin-bottom: 18px; font: 600 13px var(--font-mono); color: var(--pink-deep, #A51C6C); text-decoration: none; }
+.sk-back:hover { text-decoration: underline; }

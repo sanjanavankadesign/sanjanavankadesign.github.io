@@ -10,7 +10,7 @@
 
     // Clock
     const clock = document.getElementById('clock');
-    const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+    const tick = () => { if (clock) clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
     tick();
     setInterval(tick, 30000);
 
@@ -87,7 +87,7 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     ['work', 'process', 'about', 'contact'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
     const desk = document.getElementById('top');
-    new IntersectionObserver(([en]) => { if (en.isIntersecting) tabs.forEach((t) => t.classList.remove('is-active')); }, { threshold: 0.5 }).observe(desk);
+    if (desk) new IntersectionObserver(([en]) => { if (en.isIntersecting) tabs.forEach((t) => t.classList.remove('is-active')); }, { threshold: 0.5 }).observe(desk);
 
     // ---------- Stickers: Windows-style pop-ups ----------
     const stickerBox = document.querySelector('.stickers');
@@ -121,5 +121,37 @@
             minBtn.addEventListener('click', () => { about.classList.add('is-min'); restore.hidden = false; restore.focus(); });
             restore.addEventListener('click', () => { about.classList.remove('is-min'); restore.hidden = true; minBtn.focus(); });
         }
+    }
+
+    // ---------- Sketchbook viewer (links open the image directly if this can't run) ----------
+    const skv = document.getElementById('skv');
+    const sketches = [...document.querySelectorAll('.sk')];
+    if (skv && skv.showModal && sketches.length) {
+        const pic = skv.querySelector('.skv__stage img');
+        let at = 0;
+        const show = (i) => {
+            at = (i + sketches.length) % sketches.length;
+            const src = sketches[at].querySelector('img');
+            pic.width = src.getAttribute('width');
+            pic.height = src.getAttribute('height');
+            pic.src = sketches[at].href;
+            pic.alt = src.alt;
+            document.getElementById('skv-title').textContent = sketches[at].querySelector('.sk__cap').textContent;
+            skv.querySelector('.skv__n').textContent = (at + 1) + ' of ' + sketches.length;
+        };
+        sketches.forEach((a, i) => a.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            show(i);
+            skv.showModal();
+        }));
+        skv.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => show(at + Number(b.dataset.step))));
+        skv.querySelector('.skv__x').addEventListener('click', () => skv.close());
+        skv.addEventListener('click', (e) => { if (e.target === skv) skv.close(); });
+        skv.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') show(at - 1);
+            if (e.key === 'ArrowRight') show(at + 1);
+        });
+        skv.addEventListener('close', () => sketches[at].focus());
     }
 })();
