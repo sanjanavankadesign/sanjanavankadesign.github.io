@@ -89,38 +89,54 @@
     const desk = document.getElementById('top');
     if (desk) new IntersectionObserver(([en]) => { if (en.isIntersecting) tabs.forEach((t) => t.classList.remove('is-active')); }, { threshold: 0.5 }).observe(desk);
 
-    // ---------- Stickers: Windows-style pop-ups ----------
-    const stickerBox = document.querySelector('.stickers');
+    // ---------- About window: minimize / restore from the taskbar ----------
     const about = document.querySelector('.w-about');
-    if (stickerBox) {
-        const items = [...stickerBox.querySelectorAll('.stk')];
-        // keep each pop-up on screen: flip below near the top, nudge sideways near the edges
-        const placeTip = (el) => {
-            const r = el.getBoundingClientRect(), tip = el.querySelector('.tip');
-            const mid = r.left + r.width / 2, half = tip.offsetWidth / 2 + 12, vw = document.documentElement.clientWidth;
-            el.classList.toggle('tip-below', r.top < tip.offsetHeight + 24);
-            el.style.setProperty('--tx', Math.round(Math.min(0, vw - mid - half) + Math.max(0, half - mid)) + 'px');
-        };
-        items.forEach((el) => ['pointerenter', 'focusin'].forEach((ev) => el.addEventListener(ev, () => placeTip(el))));
+    const minBtn = about && about.querySelector('.tb__min');
+    const restore = document.getElementById('about-restore');
+    if (minBtn && restore) {
+        minBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+        minBtn.addEventListener('click', () => { about.classList.add('is-min'); restore.hidden = false; restore.focus(); });
+        restore.addEventListener('click', () => { about.classList.remove('is-min'); restore.hidden = true; minBtn.focus(); });
+    }
 
-        // tap / click to pin a balloon open (touch screens), Escape or outside click closes
-        items.forEach((el) => el.querySelector('.stk__btn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            const open = !el.classList.contains('is-open');
-            items.forEach((o) => o.classList.remove('is-open'));
-            el.classList.toggle('is-open', open);
+    // ---------- App windows: my_stuff and career.exe ----------
+    const apps = {};
+    document.querySelectorAll('.w-app').forEach((win) => {
+        const key = win.dataset.app;
+        apps[key] = { win, task: document.querySelector('[data-task="' + key + '"]'), icon: document.querySelector('[data-open="' + key + '"]') };
+    });
+    const front = (win) => { win.style.zIndex = ++z; };
+    const openApp = (key) => {
+        const a = apps[key]; if (!a) return;
+        a.win.hidden = false; a.win.classList.remove('is-min'); a.task.hidden = false; front(a.win);
+        a.icon.setAttribute('aria-expanded', 'true');
+        if (!wide.matches) a.win.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        (a.win.querySelector('[aria-pressed="true"], tbody th, button') || a.win).focus({ preventScroll: wide.matches });
+    };
+    const closeApp = (key) => {
+        const a = apps[key]; a.win.hidden = true; a.task.hidden = true; a.icon.setAttribute('aria-expanded', 'false'); a.icon.focus();
+    };
+    Object.entries(apps).forEach(([key, a]) => {
+        a.icon.setAttribute('aria-expanded', 'false');
+        a.icon.addEventListener('click', () => openApp(key));
+        a.task.addEventListener('click', () => {
+            const showing = !a.win.hidden && !a.win.classList.contains('is-min');
+            if (showing && Number(a.win.style.zIndex) === z) a.win.classList.add('is-min'); else openApp(key);
+        });
+        a.win.querySelectorAll('.tb__ctl button').forEach((b) => b.addEventListener('pointerdown', (e) => e.stopPropagation()));
+        a.win.querySelector('[data-close]').addEventListener('click', () => closeApp(key));
+        a.win.querySelector('[data-min]').addEventListener('click', () => { a.win.classList.add('is-min'); a.task.focus(); });
+    });
+
+    // my_stuff: pick an object to read its line
+    const shelf = document.querySelector('.w-stuff');
+    if (shelf) {
+        const note = shelf.querySelector('.shelf__note');
+        shelf.querySelectorAll('.obj').forEach((o) => o.addEventListener('click', () => {
+            shelf.querySelectorAll('.obj').forEach((x) => x.setAttribute('aria-pressed', String(x === o)));
+            note.querySelector('b').textContent = o.dataset.name;
+            note.querySelector('span').textContent = o.dataset.line;
         }));
-        document.addEventListener('click', (e) => { if (!e.target.closest('.stk')) items.forEach((o) => o.classList.remove('is-open')); });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') items.forEach((o) => o.classList.remove('is-open')); });
-
-        // About window minimize / restore from the taskbar
-        const minBtn = about && about.querySelector('.tb__min');
-        const restore = document.getElementById('about-restore');
-        if (minBtn && restore) {
-            minBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
-            minBtn.addEventListener('click', () => { about.classList.add('is-min'); restore.hidden = false; restore.focus(); });
-            restore.addEventListener('click', () => { about.classList.remove('is-min'); restore.hidden = true; minBtn.focus(); });
-        }
     }
 
     // ---------- Sketchbook viewer (links open the image directly if this can't run) ----------
