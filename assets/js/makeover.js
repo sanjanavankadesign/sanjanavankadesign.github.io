@@ -50,6 +50,10 @@
         }
         if (svg !== face) return;
         $('amt').style.width = s[pr].a * 100 + '%';
+        { const pc = Math.round(s[pr].a * 100), tk0 = b && b.c.find((t) => t.k === pr);
+          const aim = tk0 ? ` · aim ${Math.round(tk0.min * 100)}–${Math.round(Math.min(1, tk0.max) * 100)}%` : '';
+          $('meter').setAttribute('aria-valuenow', pc); $('meter').setAttribute('aria-valuetext', pc + '%' + aim);
+          $('amt-txt').textContent = pc + '%' + aim; }
         if (b) {
             const n = b.c.filter(ok).length, all = b.c.length && n === b.c.length;
             document.querySelectorAll('#todo .task').forEach((el, i) => {
@@ -61,7 +65,7 @@
             $('progbar').style.width = (b.c.length ? n / b.c.length * 100 : 100) + '%';
             $('st-brief') && ($('st-brief').textContent = b.c.length ? `${n} of ${b.c.length} done` : 'Free play');
             document.querySelectorAll('[data-save].b98').forEach((e) => e.classList.toggle('is-ready', !!all));
-            if (all && !b.won) { b.won = true; say('Brief complete! Save your look.'); }
+            if (all && !b.won) { b.won = true; say(line('won')); }
             if (!all) b.won = false;
             const tk = b.c.find((t) => t.k === pr), z = $('zone');
             z.hidden = !tk; if (tk) { z.style.left = tk.min * 100 + '%'; z.style.width = (Math.min(1, tk.max) - tk.min) * 100 + '%'; }
@@ -76,7 +80,7 @@
                 const e = document.createElement('button');
                 e.type = 'button'; e.className = 'sw'; e.style.background = h; e.title = n;
                 e.setAttribute('aria-label', n); e.setAttribute('aria-pressed', String(s[pr].c === n));
-                e.onclick = () => { if (b) snap(); s[pr].c = n; ui(); say(n + '? Bold.'); };
+                e.onclick = () => { if (b) snap(); s[pr].c = n; ui(); say(line('shade', n.toLowerCase())); };
                 sw.append(e);
             }
             $('cur').style.background = P[pr].c[s[pr].c];
@@ -90,14 +94,41 @@
         paint();
     }
     let st;
+    const rnd = (a) => a[Math.random() * a.length | 0];
+    // her lines; {c} = current shade
+    const L = {
+        start: ['Okay, I trust you. Mostly.', 'Be gentle, I have a meeting after this.', 'Make me look like I shipped on time.', 'Brush ready? Let’s go.'],
+        free: ['Go wild. I won’t look until you’re done.', 'No brief. No rules. Slightly scared.', 'Free play! Do your worst. Best. Do your best.'],
+        first: ['Ooh, {c}.', '{c}? I like where this is going.', 'Oh, {c}. Bold choice.', '{c}. Very main character.'],
+        blushMax: ['That’s… a lot of blush.', 'I look like I just ran a design sprint.', 'Blush level: just got complimented.'],
+        linerMax: ['Okay, that wing is sharp ;)', 'That wing could cut a deadline.', 'Winged liner: fully deployed.'],
+        glossMax: ['Glossy enough to see my reflection.', 'I am now 40% shine.'],
+        hlMax: ['I’m glowing. Like, literally.', 'Somebody call the brightness slider.'],
+        over: ['Whoa, too much! Erase a little?', 'Easy there, that’s past the brief.', 'Love the energy. Maybe dial it back?'],
+        task: ['Nailed it ✦', 'One down!', 'Chef’s kiss.', 'Yes! Next task.', 'Pixel perfect.'],
+        won: ['Brief complete! Save your look.', 'Client approved! Hit Save.', 'Shipped it. Save your look ✦'],
+        shade: ['{c}? Bold.', 'Ooh, {c} it is.', '{c}. Iconic.', 'Switching to {c}. Love.'],
+        tool: { eyeshadow: 'Eyes first. Smart.', liner: 'Steady hand, please.', blush: 'A little colour on the cheeks.', highlight: 'Time to glow.', lipstick: 'The lips! The best part.', gloss: 'Shine time.' },
+        miss: ['That’s my forehead.', 'Close! Try {z}.', 'Hmm, try {z}.', 'Wrong spot, try {z}.'],
+        erase: ['Erased. Clean slate.', 'Gone. Like it never happened.', 'Poof.'],
+        undo: ['Undone.', 'Ctrl+Z, my favourite shortcut.', 'Back in time.'],
+        surprise: ['I trust you. Kind of.', 'Chaos mode activated.', 'Surprise! Is it a good one?'],
+        idle: ['Still there? My face is waiting.', 'Psst, drag on my face.', 'I promise I don’t bite.', 'Take your time, I’m not going anywhere.']
+    };
+    const line = (k, c) => rnd(L[k]).replace(/\{c\}/g, c || '').replace(/^./, (m) => m.toUpperCase());
     const say = (t) => { const e = $('balloon'); e.textContent = t; e.classList.add('is-on'); clearTimeout(st); st = setTimeout(() => e.classList.remove('is-on'), 1700); };
     function add(x) {
         if (!b) { nudge(); return; }
         const o = s[pr].a, wasWon = b.won; s[pr].a = Math.min(1, o + x); paint(); const n = s[pr].a;
         if (b.won && !wasWon) return;
-        if (pr === 'blush' && o < .85 && n >= .85) say("That's… a lot of blush.");
-        else if (pr === 'liner' && o < .9 && n >= .9) say('Okay, that wing is sharp ;)');
-        else if (o < .3 && n >= .3) say('Ooh, ' + (s[pr].c || P[pr].n).toLowerCase() + '.');
+        const tk = b.c.find((t) => t.k === pr), cn = (s[pr].c || P[pr].n).toLowerCase();
+        if (tk && !(o >= tk.min && o <= tk.max + .001 && (!tk.shade || s[pr].c === tk.shade)) && ok(tk)) say(line('task'));
+        else if (tk && o <= tk.max && n > tk.max + .001) say(line('over'));
+        else if (pr === 'blush' && o < .85 && n >= .85) say(line('blushMax'));
+        else if (pr === 'liner' && o < .9 && n >= .9) say(line('linerMax'));
+        else if (pr === 'gloss' && o < .9 && n >= .9) say(line('glossMax'));
+        else if (pr === 'highlight' && o < .9 && n >= .9) say(line('hlMax'));
+        else if (o < .3 && n >= .3) say(line('first', cn));
     }
 
     // Where each product goes, as ellipses in the face's 600x800 drawing: [cx, cy, rx, ry]
@@ -127,14 +158,14 @@
     // Undo, like Paint
     const hist = [];
     const snap = () => { hist.push(JSON.stringify(s)); if (hist.length > 40) hist.shift(); $('undo').disabled = false; };
-    function undo() { if (!hist.length || !b) return; s = JSON.parse(hist.pop()); $('undo').disabled = !hist.length; ui(); say('Undone.'); }
+    function undo() { if (!hist.length || !b) return; s = JSON.parse(hist.pop()); $('undo').disabled = !hist.length; ui(); say(line('undo')); }
     $('undo').onclick = undo;
     document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !(e.target.closest && e.target.closest('input, textarea'))) { e.preventDefault(); undo(); } });
 
     // tools
-    document.querySelectorAll('.tool').forEach((t) => t.addEventListener('click', () => { pr = t.dataset.p; ui(); }));
+    document.querySelectorAll('.tool').forEach((t) => t.addEventListener('click', () => { const was = pr; pr = t.dataset.p; ui(); if (b && was !== pr) say(L.tool[pr]); }));
     $('more').onclick = () => { if (b) snap(); const before = b ? b.c.filter(ok).length : 0; add(.34); if (b) { const r = paper.getBoundingClientRect(), z = Z[pr][0], x = (z[0] - VB.x) / VB.width * r.width, y = (z[1] - VB.y) / VB.height * r.height; for (let i = 0; i < 4; i++) star(x, y, false); if (b.c.filter(ok).length > before) { for (let i = 0; i < 6; i++) star(x, y, true); chime(); } } };
-    $('wipe').onclick = () => { if (!b) { nudge(); return; } snap(); s[pr].a = 0; paint(); say('Erased.'); };
+    $('wipe').onclick = () => { if (!b) { nudge(); return; } snap(); s[pr].a = 0; paint(); say(line('erase')); };
 
     // Brush feel: a tool-shaped cursor, a soft trail that follows the stroke, sparkles and optional sound
     const brush = $('brush'), trail = $('trail'), tctx = trail.getContext('2d');
@@ -183,7 +214,7 @@
     });
     const up = () => {
         if (!dn) return; dn = false; fading = true; setTimeout(() => { fading = false; }, 900); brush.classList.remove('is-down');
-        if (miss > 25) say('Try ' + ({ eyeshadow: 'the eyelids', liner: 'the lash line', blush: 'the cheeks', highlight: 'the cheekbones', lipstick: 'the lips', gloss: 'the lips' })[pr] + '.');
+        if (miss > 25) say(rnd(L.miss).replace('{z}', ({ eyeshadow: 'the eyelids', liner: 'the lash line', blush: 'the cheeks', highlight: 'the cheekbones', lipstick: 'the lips', gloss: 'the lips' })[pr]));
         miss = 0;
     };
     face.addEventListener('pointerup', up);
@@ -246,14 +277,14 @@
         $('brief-tasks').hidden = !x.c.length;
         if (x.c.length) { pr = x.c[0].k; if (x.c[0].shade) s[pr].c = x.c[0].shade; }
         $('paper').classList.remove('is-idle'); $('welcome').hidden = true;
-        dNew.close(); ui(); say(x.c.length ? 'Start with task 1. Drag on my face.' : 'Go wild. Drag on my face.');
+        dNew.close(); ui(); say(x.c.length ? line('start') : line('free'));
     }
     document.querySelectorAll('[data-new]').forEach((e) => e.addEventListener('click', openNew));
     document.querySelectorAll('[data-close]').forEach((e) => e.addEventListener('click', () => e.closest('dialog').close()));
 
     // Surprise me
     const pick = (a) => a[Math.random() * a.length | 0];
-    $('surprise').onclick = () => { if (!b) { nudge(); return; } snap(); for (const k in P) { if (P[k].c) s[k].c = pick(Object.keys(P[k].c)); s[k].a = .35 + Math.random() * .5; } ui(); say('I trust you.'); };
+    $('surprise').onclick = () => { if (!b) { nudge(); return; } snap(); for (const k in P) { if (P[k].c) s[k].c = pick(Object.keys(P[k].c)); s[k].a = .35 + Math.random() * .5; } ui(); say(line('surprise')); };
 
     // Save as: joke review + note
     document.querySelectorAll('[data-save]').forEach((e) => e.addEventListener('click', () => {
@@ -305,10 +336,10 @@
         const a1 = live.querySelectorAll('*'), a2 = s.querySelectorAll('*');
         a1.forEach((el, i) => { if (el.closest('defs') && el.tagName !== 'stop') return; const cs = getComputedStyle(el);
             a2[i].setAttribute('style', ['fill', 'stroke', 'opacity', 'fill-opacity', 'stroke-opacity', 'display', 'mix-blend-mode', 'stop-color', 'stop-opacity'].map((k) => k + ':' + cs.getPropertyValue(k).replace(/url\("[^"#]*#([^"]+)"\)/g, 'url(#$1)')).join(';')); });
-        s.setAttribute('width', 900); s.setAttribute('height', 1244 * .9);
+        s.setAttribute('width', 685); s.setAttribute('height', 1060);
         const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)], { type: 'image/svg+xml' }));
         const im = new Image(); im.src = url; await im.decode().catch(() => new Promise((r) => { im.onload = r; }));
-        g.drawImage(im, 90, 60, 900, 900 * 470 / 340 * .82); URL.revokeObjectURL(url);
+        g.drawImage(im, 197, 30, 685, 1060); URL.revokeObjectURL(url);
         g.fillStyle = 'rgba(255,255,255,.88)'; g.fillRect(0, H - 250, W, 250);
         g.fillStyle = '#C2257F'; g.font = '700 54px Michroma, sans-serif'; g.fillText($('card-name').textContent.slice(0, 26), 70, H - 160);
         g.fillStyle = '#2A1F33'; g.font = '34px Geist, sans-serif';
@@ -335,6 +366,14 @@
         } catch (err) { if (err.name !== 'AbortError') msg('Could not share, try Download.'); }
     });
 
+    // keyboard: focus the face and press Enter or Space to apply a layer
+    face.setAttribute('tabindex', '0'); face.setAttribute('role', 'button');
+    face.setAttribute('aria-label', "Sanjana's face. Drag on it, or press Enter or Space, to apply the selected product.");
+    face.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('more').click(); } });
+    // gentle nudge if nobody paints for a while (at most 3 times)
+    let idleT, idleN = 0;
+    const poke = () => { clearTimeout(idleT); if (idleN >= 3) return; idleT = setTimeout(() => { if (b && !b.won && !document.querySelector('dialog[open]') && $('welcome').hidden) { idleN++; say(line('idle')); } poke(); }, 14000); };
+    ['pointerdown', 'keydown'].forEach((ev) => document.addEventListener(ev, poke)); poke();
     renderFiles(); fresh(); ui(); $('paper').classList.add('is-idle');
     // opened from someone's shared look
     const hp = new URLSearchParams(location.hash.slice(1)), lk = hp.get('look');
