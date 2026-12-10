@@ -443,3 +443,4 @@
 .mk-side .mk-amount > .b98 { white-space: nowrap; padding: 12px 8px !important; font-size: 10px !important; }
 .mkd .tb [data-close] { width: 15px !important; height: 15px !important; border-radius: 50% !important; border: 0 !important; padding: 0 !important; font: 700 11px/15px var(--font-mono) !important; color: #fff !important;
   background: radial-gradient(circle at 50% 28%, #fff 0 16%, transparent 46%), radial-gradient(circle at 50% 75%, #FF8FCB, #D2307F) !important; box-shadow: 0 0 0 1px #A12C70, 0 1px 1px rgba(0,0,0,.15) !important; }
+.mk-sent { margin: 10px 0 0; font: 500 11px var(--font-mono); color: #B01F72; min-height: 1em; }

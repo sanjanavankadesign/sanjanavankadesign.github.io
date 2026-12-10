@@ -310,8 +310,25 @@
         const a = $('done-link'); a.textContent = b.l[0]; a.href = b.l[1];
         if (b.l[2]) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
         dSave.close(); markDone(b.f); $('share').hidden = true; dDone.showModal();
+        sendNote(note, $('card-name').textContent, b);
     };
     $('again').onclick = () => { dDone.close(); $('note').value = ''; openNew(); };
+
+    // ---- notes reach Sanjana by email (Web3Forms; the key is meant to be public) ----
+    const W3F = '5a8d4745-3a09-4822-9517-50706b89a4bb';
+    async function sendNote(note, look, br) {
+        const st = $('note-status'); st.textContent = '';
+        if (!note) return;
+        st.textContent = 'Sending your note…';
+        const ref = window.svRef ? window.svRef() : '';
+        try {
+            const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ access_key: W3F, subject: 'Makeover.exe note: ' + look, from_name: 'Makeover.exe', message: note,
+                    look, brief: br && br.n ? br.n : 'Free play', ref: ref || 'none', page: location.href.split('#')[0] }) });
+            const d = await r.json().catch(() => ({}));
+            st.textContent = r.ok && d.success !== false ? 'Note sent to Sanjana ✓' : 'Your note couldn’t be sent. Try again later.';
+        } catch (e) { st.textContent = 'Your note couldn’t be sent (offline?).'; }
+    }
 
     // ---- share ----
     const SITE = 'https://sanjanavankadesign.github.io/makeover.html';

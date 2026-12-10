@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Michroma&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/desktop.css?v=5.4">
-    <link rel="stylesheet" href="assets/css/makeover.css?v=5.5">
+    <link rel="stylesheet" href="assets/css/makeover.css?v=5.6">
 </head>
 <body class="mk-body-page">
     <div class="floor" aria-hidden="true"></div>
@@ -358,8 +358,7 @@
             <h2>Performance review</h2>
             <ul class="review" id="rev"></ul>
             <label for="fname">FILE NAME</label><input id="fname" type="text" autocomplete="off">
-            <label for="note">LEAVE SANJANA A NOTE</label><textarea id="note" placeholder="10/10 would hire"></textarea>
-            <p style="margin-top:8px;font-size:12px">This is a prototype, so your look and note stay on this page.</p>
+            <label for="note">LEAVE SANJANA A NOTE <span style="font-weight:400;text-transform:none">(optional, she reads these)</span></label><textarea id="note" placeholder="10/10 would hire"></textarea>
         </div>
         <div class="mkd__foot"><button class="b98" type="button" data-close>Keep editing</button><button class="b98 b98--pink" type="button" id="save-ok">Save</button></div>
     </dialog>
@@ -368,7 +367,7 @@
         <div class="tb"><span class="tb__title">Look saved</span><button type="button" data-close aria-label="Close">×</button></div>
         <div class="mkd__body mk-done">
             <div class="mk-card"><div id="card-face"></div><p id="card-name"></p><p id="card-note"></p></div>
-            <div><h2 id="done-title"></h2><p class="mk-fact" id="fact"></p></div>
+            <div><h2 id="done-title"></h2><p class="mk-fact" id="fact"></p><p class="mk-sent" id="note-status" aria-live="polite"></p></div>
         </div>
         <div class="mk-share" id="share" hidden>
             <p class="mk-lab">Share your look</p>
@@ -418,7 +417,7 @@
     </nav>
 
     <script src="assets/js/desktop.js?v=4.2"></script>
-    <script src="assets/js/makeover.js?v=4.0"></script>
+    <script src="assets/js/makeover.js?v=4.1"></script>
     <script src="assets/js/stats.js?v=1.1"></script>
 </body>
 </html>
