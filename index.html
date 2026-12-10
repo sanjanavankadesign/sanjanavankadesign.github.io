@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Michroma&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/images/san-still-hq.webp">
     <link rel="stylesheet" href="assets/css/desktop.css?v=6.8">
+    <link rel="stylesheet" href="assets/css/makeover-pop.css?v=1.1">
 </head>
 <body>
     <div class="floor" aria-hidden="true"></div>
@@ -50,10 +51,10 @@
                 <span class="icon__img"><img src="assets/images/ico-stuff.png" alt="" width="64" height="64"></span>
                 <span>my_stuff</span>
             </button>
-            <a class="icon" href="makeover.html">
+            <button class="icon" type="button" data-open="makeover" aria-controls="w-makeover">
                 <span class="icon__img"><img src="assets/images/ico-makeover.png" alt="" width="64" height="64"></span>
                 <span>makeover.exe</span>
-            </a>
+            </button>
             <a class="icon" href="#contact">
                 <span class="icon__img"><img src="assets/images/ico-mail.png" alt="" width="64" height="64"></span>
                 <span>contact</span>
@@ -98,6 +99,23 @@
                     </div>
             </div>
             <p class="shelf__note" aria-live="polite"><b>Tuxedo cat</b><span>Based on Annie, my firstborn.</span></p>
+        </section>
+
+        <!-- makeover.exe: teaser for the makeup game -->
+        <section class="win w-app w-makeover" id="w-makeover" data-drag data-app="makeover" aria-label="makeover.exe" hidden>
+            <div class="tb"><span class="tb__title">MAKEOVER.EXE</span><span class="tb__ctl"><button class="tb__min" type="button" data-min="makeover" aria-label="Minimize">–</button><button class="tb__x" type="button" data-close="makeover" aria-label="Close">×</button></span></div>
+            <div class="w-mk__in">
+                <div class="w-mk__ph"><img src="assets/images/makeover-preview.svg" alt="Cartoon of Sanjana wearing plum eyeshadow and pink lipstick" width="300" height="400"></div>
+                <div>
+                    <p class="w-mk__k">NEW · MINI GAME</p>
+                    <h2 class="w-mk__h">Do my makeup</h2>
+                    <p>Each look is a job from my resume. Match the brief and unlock what I actually did there.</p>
+                </div>
+            </div>
+            <div class="w-about__btns">
+                <a class="b98 b98--pink" href="makeover.html">PLAY ▶</a>
+                <button class="b98" type="button" data-close="makeover-later">MAYBE LATER</button>
+            </div>
         </section>
 
         <!-- career.exe: work and education -->
@@ -342,6 +360,7 @@
         <button class="ttab ttab--restore" id="about-restore" type="button" hidden>hello.txt</button>
         <button class="ttab ttab--restore" type="button" data-task="stuff" hidden>my_stuff</button>
         <button class="ttab ttab--restore" type="button" data-task="career" hidden>career.exe</button>
+        <button class="ttab ttab--restore" type="button" data-task="makeover" hidden>makeover.exe</button>
         <a class="ttab" href="#work" data-sec="work">projects</a>
         <a class="ttab" href="#process" data-sec="process">how_i_work.exe</a>
         <a class="ttab" href="sketchbook.html">sketchbook</a>
@@ -354,6 +373,7 @@
     </nav>
 
     <script src="assets/js/desktop.js?v=5.0"></script>
+    <script src="assets/js/makeover-pop.js?v=1.0"></script>
     <script src="assets/js/stats.js?v=1.1"></script>
 </body>
 </html>
