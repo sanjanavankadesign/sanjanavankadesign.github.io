@@ -641,8 +641,14 @@ a.ccard__img:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 0
 
 /* Desktop icons: two columns (work | me), filled top to bottom */
 @media (min-width: 901px) {
-    .icons { grid-template-columns: repeat(2, 84px); grid-template-rows: repeat(6, auto); grid-auto-flow: column; gap: 14px 6px; }
-    .w-about { left: max(9%, 232px); }
+    .icons { grid-template-columns: repeat(2, 104px); grid-template-rows: repeat(6, auto); grid-auto-flow: column; gap: 14px 12px; }
+    .icons .icon { width: 104px; }
+    .w-about { left: auto; right: 4%; top: calc(50% - 170px); bottom: auto; }
+    .logo3d { left: 44%; width: min(700px, 44vw); }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+    .logo3d { left: 38%; width: 38vw; }
+    .w-about { right: 2%; width: 430px; }
 }
 @media (max-width: 900px) {
     .icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; }
