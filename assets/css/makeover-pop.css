@@ -13,3 +13,17 @@
 @keyframes mkpop { from { opacity: 0; transform: translateY(14px) scale(.94); } }
 @media (prefers-reduced-motion: reduce) { .w-makeover.is-pop { animation: none; } .w-makeover:hover .w-mk__ph img { transform: none; } }
 @media (max-width: 1100px) and (min-width: 901px) { .w-makeover { left: 17%; width: 400px; } }
+/* desktop layout: HELLO.TXT top-centre, MAKEOVER.EXE lower-right, both roomy */
+@media (min-width: 1101px) {
+  .w-about { left: 23.5%; top: 10%; width: min(612px, 34vw); }
+  .w-about .w-about__in { grid-template-columns: 160px 1fr; padding: 20px; gap: 20px; }
+  .w-about .w-about__ph { height: 208px; }
+  .w-makeover { left: auto; right: 11%; top: 39%; bottom: auto; width: min(538px, 34vw); min-width: 0; }
+  .w-mk__in { grid-template-columns: 150px 1fr; gap: 20px; padding: 20px; }
+  .w-mk__ph { height: 186px; }
+  .w-mk__k { font-size: 12px; letter-spacing: .16em; margin-bottom: 6px; }
+  .w-mk__h { font-size: 26px; margin-bottom: 10px; }
+  .w-makeover p { font-size: 16px; line-height: 1.6; }
+  .w-makeover .w-about__btns { padding: 0 20px 20px; gap: 10px; }
+  .w-makeover .w-about__btns .b98 { padding: 14px 16px; font-size: 13px; }
+}
