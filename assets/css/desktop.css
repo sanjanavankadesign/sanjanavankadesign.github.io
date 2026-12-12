@@ -615,6 +615,17 @@ button.icon { border: 0; background: none; padding: 0; cursor: pointer; color: i
 .cert__link { font: 600 12px var(--font-mono); color: #A51C6C; white-space: nowrap; }
 @media (max-width: 640px) { .cert { grid-template-columns: 1fr auto; } .cert > div { grid-column: 1 / -1; } }
 
+/* ---------- Blog page ---------- */
+.posts { display: grid; border-top: 1px solid #D6D2E2; }
+.post { display: grid; grid-template-columns: 120px 1fr; gap: 4px 20px; padding: 18px 4px; border-bottom: 1px solid #D6D2E2; color: var(--ink); }
+.post__date { grid-row: span 2; font: 500 12px var(--font-mono); color: var(--mute); padding-top: 3px; }
+.post__title { font: 600 18px/1.3 var(--font-read); }
+.post__sum { color: var(--ink-soft); font-size: 15px; }
+.post:hover .post__title { color: #A51C6C; }
+.posts__empty { display: flex; align-items: center; gap: 14px; margin: 0; padding: 28px 4px; color: var(--ink-soft); }
+.posts__file { font: 500 12px var(--font-mono); padding: 4px 10px; border-radius: 4px; background: var(--chrome); box-shadow: 0 0 0 1px var(--edge); color: var(--ink); }
+@media (max-width: 560px) { .post { grid-template-columns: 1fr; } .post__date { grid-row: auto; } }
+
 /* Certifications: visual cards */
 .cgrid { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 28px 22px; }
 .ccard h3 { font: 600 15px/1.35 var(--font-read); margin-top: 12px; letter-spacing: -.01em; }
@@ -653,3 +664,50 @@ a.ccard__img:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 0
 @media (max-width: 900px) {
     .icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; }
 }
+
+/* How I work: steps as mini windows, matching the desktop chrome */
+.step { position: relative; overflow: hidden; padding: 50px 20px 20px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--edge), 0 3px 0 var(--edge); transition: transform .2s, box-shadow .2s; }
+.step::before { content: ""; position: absolute; inset: 0 0 auto; height: 30px; background: var(--chrome); box-shadow: inset 0 -1px 0 var(--edge); }
+.step::after { content: ""; position: absolute; top: 9px; right: 10px; width: 34px; height: 12px; background: radial-gradient(circle 5px, #fff 0 3px, var(--edge) 3.5px 5px, transparent 5.5px) 0 0 / 12px 12px repeat-x; }
+.step:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--edge), 0 6px 0 var(--edge); }
+.step__n, .step:nth-child(n) .step__n { position: absolute; top: 0; left: 12px; height: 30px; width: auto; margin: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; display: flex; align-items: center; gap: 8px; font: 400 10px var(--font-ui); color: #2A1D38; text-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
+.step__n::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--gem); }
+.step__n::after { content: "STEP"; order: -1; display: none; }
+.step h3 { font: 400 15px var(--font-ui); margin-bottom: 10px; }
+.step__note { border-top: 1px dashed #D6CFE2; }
+.step__note b { display: table; margin-bottom: 8px; padding: 3px 9px; border-radius: 99px; font: 500 11px var(--font-mono); letter-spacing: .02em; background: #FCE6F3; color: #8A1A5C; }
+.evolving { background: var(--panel); box-shadow: 0 0 0 1px var(--edge), 0 3px 0 var(--edge); align-items: center; }
+.evolving strong { padding: 7px 11px; border-radius: 6px; color: #fff; background: var(--pink-chrome); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 0 0 1px var(--pink-deep); text-shadow: 0 1px 0 rgba(0, 0, 0, .15); }
+@media (prefers-reduced-motion: reduce) { .step, .step:hover { transition: none; transform: none; } }
+
+/* How I work: refinement */
+.step { padding: 48px 20px 0; }
+.step h3 { font-size: 16px; margin-bottom: 8px; }
+.step > p:not(.step__note) { line-height: 1.6; }
+.step__note { margin: auto -20px 0 !important; padding: 14px 20px 18px; border-top: 1px solid #E4DEEE; background: var(--panel); line-height: 1.55; color: var(--ink-soft); }
+.step__note b { display: flex; align-items: center; gap: 6px; width: max-content; margin-bottom: 8px; }
+.step__note b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
+.step:first-child .step__note b { background: #EDE7FB; color: #5B3BB0; }
+.step:first-child .step__note b::before { background: #8A63F0; }
+.evolving { align-items: baseline; padding: 16px 20px; line-height: 1.6; }
+.evolving strong { display: flex; align-items: center; gap: 8px; padding: 0; background: none; box-shadow: none; text-shadow: none; color: var(--pink); font: 500 11px var(--font-mono); letter-spacing: .04em; padding-top: 0; }
+.evolving strong::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--gem); }
+@supports (grid-template-rows: subgrid) {
+    .step { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
+    .step__note { margin-top: 18px !important; }
+}
+
+/* How I work: crisper, fewer decorations */
+.step { border-radius: 6px; box-shadow: 0 0 0 1px var(--edge), 2px 2px 0 var(--edge); transition: none; }
+.step:hover { transform: none; box-shadow: 0 0 0 1px var(--edge), 2px 2px 0 var(--edge); }
+.step::before { height: 28px; }
+.step__n, .step:nth-child(n) .step__n { height: 28px; }
+.step::after { top: 8px; }
+.step h3 { letter-spacing: -.01em; }
+.step > p:not(.step__note) { font-size: 14px; }
+.step__note { border-top: 1px solid var(--edge); background: #F7F5FB; font-size: 13px !important; }
+.step__note b, .step:first-child .step__note b { display: block; width: auto; margin-bottom: 6px; padding: 0; border-radius: 0; background: none; color: var(--ink); font: 600 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.step__note b::before { content: none; }
+.evolving { border-radius: 6px; box-shadow: 0 0 0 1px var(--edge), 2px 2px 0 var(--edge); background: #F7F5FB; }
+.evolving strong { color: var(--ink); font: 600 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.evolving strong::before { content: none; }
