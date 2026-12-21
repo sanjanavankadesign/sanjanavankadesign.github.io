@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Michroma&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/desktop.css?v=5.4">
-    <link rel="stylesheet" href="assets/css/makeover.css?v=5.6">
+    <link rel="stylesheet" href="assets/css/makeover.css?v=5.7">
 </head>
 <body class="mk-body-page">
     <div class="floor" aria-hidden="true"></div>
@@ -45,9 +45,9 @@
                                 <div class="mk-welcome__card">
                                     <p class="mk-welcome__k">MAKEOVER.EXE</p>
                                     <h2>Do my makeup</h2>
-                                    <p class="mk-welcome__lead">Each look is a job from my resume.</p>
+                                    <p class="mk-welcome__lead">Each look is a chapter of my resume.</p>
                                     <ol class="mk-steps">
-                                        <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="22" r="13" fill="#CF49BA"/><path d="M9 11h13l7 7v17H9z M22 11v7h7 M14 25h10 M14 30h7" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pick a look</b><span>Every brief is a real job I did</span></li>
+                                        <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="22" r="13" fill="#CF49BA"/><path d="M9 11h13l7 7v17H9z M22 11v7h7 M14 25h10 M14 30h7" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pick a look</b><span>Every brief is a real chapter of my story</span></li>
                                         <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="22" r="13" fill="#CF49BA"/><path d="M34 5L20 19 M20 19l-8 3-3 11 11-3 3-8z M14 28l5-5" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Brush it on</b><span>Drag on my face until the bar hits the target</span></li>
                                         <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="22" r="13" fill="#CF49BA"/><path d="M11 20h18v15H11z M15 20v-6a6 6 0 0 1 11.5-2.4 M20 26v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Unlock the story</b><span>See what I actually worked on there</span></li>
                                     </ol>
@@ -55,6 +55,7 @@
                                     <button class="b98 b98--pink" type="button" id="w-start">Start</button>
                                 </div>
                             </div>
+                        <div class="mk-dock" id="dock" aria-hidden="true"><span class="mk-dock__t" id="dock-t">Pick a look</span><span class="mk-dock__amt"><i id="dock-bar"></i></span><span class="mk-dock__n" id="dock-n">0%</span><button class="b98" type="button" id="dock-save" tabindex="-1">Save</button></div>
                         <div class="mk-paper" id="paper">
                             <div class="balloon" id="balloon" aria-live="polite"></div>
                             <div class="mk-guides" id="guides" aria-hidden="true" hidden></div>
@@ -355,9 +356,9 @@
         <div class="tb"><span class="tb__title" id="d-new-t">New look</span><button type="button" data-close aria-label="Close">×</button></div>
         <div class="mkd__body">
             <div class="pick-head"><h2>Pick a look</h2><span class="pick-count" id="pick-count"></span></div>
-            <p>Each look is a job from my resume.</p>
+            <p>Each look is a chapter of my resume.</p>
             <ul class="files" id="files"></ul>
-            <button class="pick-free" type="button" id="free">Or skip the brief and just play →</button>
+            <button class="pick-free b98" type="button" id="free">Skip the brief, just play</button>
         </div>
     </dialog>
 
@@ -376,7 +377,7 @@
         <div class="tb"><span class="tb__title">Look saved</span><button type="button" data-close aria-label="Close">×</button></div>
         <div class="mkd__body mk-done">
             <div class="mk-card"><div id="card-face"></div><p id="card-name"></p><p id="card-note"></p></div>
-            <div><h2 id="done-title"></h2><p class="mk-fact" id="fact"></p><p class="mk-sent" id="note-status" aria-live="polite"></p></div>
+            <div><h2 id="done-title"></h2><p class="mk-fact" id="fact"></p><p class="mk-sent" id="note-status" aria-live="polite"></p><div class="mk-hired" id="hired" hidden><b>All 5 looks done. You're hired!</b><span>Thanks for playing. Want the real thing?</span><div class="mk-hired__btns"><a class="b98 b98--pink" href="https://www.linkedin.com/in/sanjana-vanka/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a><a class="b98" href="assets/docs/Sanjana_Vanka_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div></div></div>
         </div>
         <div class="mk-share" id="share" hidden>
             <p class="mk-lab">Share your look</p>
@@ -426,7 +427,7 @@
     </nav>
 
     <script src="assets/js/desktop.js?v=4.2"></script>
-    <script src="assets/js/makeover.js?v=4.1"></script>
+    <script src="assets/js/makeover.js?v=4.3"></script>
     <script src="assets/js/stats.js?v=1.1"></script>
 </body>
 </html>

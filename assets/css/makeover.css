@@ -444,3 +444,38 @@
 .mkd .tb [data-close] { width: 15px !important; height: 15px !important; border-radius: 50% !important; border: 0 !important; padding: 0 !important; font: 700 11px/15px var(--font-mono) !important; color: #fff !important;
   background: radial-gradient(circle at 50% 28%, #fff 0 16%, transparent 46%), radial-gradient(circle at 50% 75%, #FF8FCB, #D2307F) !important; box-shadow: 0 0 0 1px #A12C70, 0 1px 1px rgba(0,0,0,.15) !important; }
 .mk-sent { margin: 10px 0 0; font: 500 11px var(--font-mono); color: #B01F72; min-height: 1em; }
+/* ===== v5.7 improvements ===== */
+/* 2: window fills the height above the taskbar on laptops */
+@media (min-width: 901px) {
+  .mk-page { max-width: 1280px; }
+  .mk-page > .win { min-height: calc(100dvh - 110px); display: flex; flex-direction: column; }
+  .mk-page > .win > .mk-body { flex: 1; }
+  .mk-paper { width: min(100%, 600px, (100dvh - 200px) * .646) !important; }
+}
+/* 4: side panel waits until a look is picked */
+body:not(.mk-started) .mk-side > *:not(.mk-brief) { visibility: hidden; }
+body:not(.mk-started) .mk-side .mk-brief { opacity: .9; }
+/* 6: skip button */
+.pick-free.b98 { display: flex; width: calc(100% - 36px); margin: 4px 18px 18px !important; justify-content: center; }
+/* 7: hired */
+.mk-hired { margin-top: 14px; padding: 14px; border-radius: 8px; background: #FCEAF4; box-shadow: 0 0 0 1px #F2B8D8; }
+.mk-hired b { display: block; font: 400 15px var(--font-ui); color: #A12C70; margin-bottom: 4px; }
+.mk-hired span { font-size: 13px; color: var(--ink-soft); }
+.mk-hired__btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+/* 1: phone dock */
+.mk-dock { display: none; }
+@media (max-width: 700px) {
+  body.mk-started .mk-dock { display: grid; grid-template-columns: 1fr 70px auto auto; align-items: center; gap: 10px;
+    position: sticky; top: 0; z-index: 30; margin: 0 0 6px; padding: 8px 10px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid #E4DEEF; font: 500 12px var(--font-read); color: var(--ink); }
+  .mk-dock__t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .mk-dock__amt { height: 6px; border-radius: 3px; background: #EEE9F6; overflow: hidden; }
+  .mk-dock__amt i { display: block; height: 100%; width: 0; background: #CC2F86; transition: width .2s; }
+  .mk-dock__n { font: 500 11px var(--font-mono); color: var(--mute); min-width: 32px; text-align: right; }
+  .mk-dock .b98 { padding: 10px 12px !important; min-height: 44px !important; font-size: 10px !important; }
+  /* 3: 44px touch targets */
+  .mk-swatches button, .mk-menu button, .mk-amount .b98, .mk-side .b98, .mk-welcome .b98 { min-height: 44px !important; min-width: 44px; }
+  /* 5: hint that tools scroll */
+  .mk-tools { position: relative; }
+  .mk-tools::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 36px; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,0), #fff); }
+}

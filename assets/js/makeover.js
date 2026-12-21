@@ -310,6 +310,7 @@
         const a = $('done-link'); a.textContent = b.l[0]; a.href = b.l[1];
         if (b.l[2]) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
         dSave.close(); markDone(b.f); $('share').hidden = true; dDone.showModal();
+        $('hired').hidden = !(b.f && briefs().every((x) => done.includes(x.f)));
         sendNote(note, $('card-name').textContent, b);
     };
     $('again').onclick = () => { dDone.close(); $('note').value = ''; openNew(); };
@@ -406,4 +407,23 @@
         $('w-start').textContent = 'Make your own';
         $('w-start').onclick = () => { history.replaceState(null, '', location.pathname); w.classList.remove('is-shared'); fresh(); paint(); openNew(); };
     }
+
+    // ---- phone dock: current task, amount and Save pinned under the face ----
+    (function () {
+        const dock = $('dock'); if (!dock) return;
+        const sync = () => {
+            const on = document.querySelector('.mk-tasks .task.is-on b, .mk-tasks .task.is-on .task__n');
+            const t = on ? on.textContent : $('brief-name').textContent;
+            const set = (el, v) => { if (el.textContent !== v) el.textContent = v; };
+            set($('dock-t'), t);
+            const v = +($('meter').getAttribute('aria-valuenow') || 0);
+            const wv = Math.min(100, v) + '%'; if ($('dock-bar').style.width !== wv) $('dock-bar').style.width = wv; set($('dock-n'), v + '%');
+            const sv = document.querySelector('.mk-side .mk-save');
+            const rdy = !!(sv && sv.classList.contains('is-ready')); if ($('dock-save').classList.contains('b98--pink') !== rdy) $('dock-save').classList.toggle('b98--pink', rdy);
+            document.body.classList.toggle('mk-started', $('welcome').hidden || getComputedStyle($('welcome')).display === 'none');
+        };
+        let q = 0; new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; sync(); }); }).observe(document.querySelector('.mk-body'), { subtree: true, attributes: true, childList: true, characterData: true });
+        $('dock-save').addEventListener('click', () => { const sv = document.querySelector('.mk-side .mk-save'); if (sv) sv.click(); });
+        sync();
+    })();
 })();
