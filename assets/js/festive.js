@@ -129,7 +129,7 @@
             return;
         }
         const y = d.getFullYear() + 1, left = Math.max(0, Math.ceil((new Date(y, 0, 1) - d) / 1000));
-        if (mode !== 'count') { count.querySelector('.tb__title').textContent = `${y} LOADING...`; box.innerHTML = `<dl>${['days', 'hours', 'mins', 'secs'].map((l) => `<div><dt>${l}</dt><dd></dd></div>`).join('')}</dl>`; mode = 'count'; }
+        if (mode !== 'count') { count.querySelector('.tb__title').textContent = 'NEW_YEAR.EXE'; box.innerHTML = `<dl>${['days', 'hours', 'mins', 'secs'].map((l) => `<div><dt>${l}</dt><dd></dd></div>`).join('')}</dl>`; mode = 'count'; }
         const v = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
         box.querySelectorAll('dd').forEach((el, i) => { el.textContent = String(v[i]).padStart(2, '0'); });
         if (left <= 10 && left > 0) { if (!ten) ten = put(desk, make('<div class="fx-ten" aria-hidden="true"></div>')); ten.innerHTML = `<span>${left}</span>`; }
