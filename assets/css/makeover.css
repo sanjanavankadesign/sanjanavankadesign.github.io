@@ -479,3 +479,16 @@ body:not(.mk-started) .mk-side .mk-brief { opacity: .9; }
   .mk-tools { position: relative; }
   .mk-tools::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 36px; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,0), #fff); }
 }
+
+/* plain resume link beside the game */
+.mk-cv { font-size: 14px; color: var(--ink-soft); margin: 10px 0 0; }
+.mk-cv a { display: inline-block; padding: 8px 0; color: #A51C6C; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.mk-cv a:hover { color: #2A1D38; }
+.mk-cv a:focus-visible { outline: 2px solid #A51C6C; outline-offset: 2px; border-radius: 4px; }
+.mk-welcome.is-shared .mk-cv { grid-column: 1 / -1; }
+@media (max-width: 600px) { .mk-welcome:not(.is-shared) .mk-welcome__card { padding: 16px 24px 10px !important; } .mk-cv { margin-top: 4px; } }
+.mk-welcome.is-shared .mk-steps { display: none; }
+.mk-welcome.is-shared .mk-welcome__card { display: block; width: min(100%, 400px); padding: 12px 16px 4px !important; }
+.mk-welcome.is-shared .mk-welcome__k { margin: 0 !important; }
+.mk-welcome.is-shared .mk-welcome__card p { font-size: 13px; }
+.mk-welcome.is-shared #w-start { width: 100%; margin-top: 10px; }

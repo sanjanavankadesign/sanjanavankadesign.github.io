@@ -403,7 +403,7 @@
         const w = $('welcome'); w.classList.add('is-shared');
         w.querySelector('.mk-welcome__k').textContent = 'A SHARED LOOK';
         w.querySelector('h2').textContent = (hp.get('n') || 'Someone’s look').slice(0, 40);
-        w.querySelector('p:not([class])').textContent = 'Someone did my makeup and sent you this. Think you can do better?';
+        w.querySelector('.mk-welcome__lead').textContent = 'Someone did my makeup and sent you this. Think you can do better?';
         $('w-start').textContent = 'Make your own';
         $('w-start').onclick = () => { history.replaceState(null, '', location.pathname); w.classList.remove('is-shared'); fresh(); paint(); openNew(); };
     }
